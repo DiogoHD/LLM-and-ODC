@@ -23,7 +23,7 @@ DEFECT_QUALIFIER_MAP = {
     "extraneous": "Extraneous",
 }
 
-ROOT_DIR = Path(__file__).resolve().parents[1]  # Get the root folder
+ROOT_DIR = Path(__file__).resolve().parents[2]  # Get the root folder
 MAIN_FOLDER = ROOT_DIR / "trustdev-output"
 RUNS_FOLDER = MAIN_FOLDER / "runs"
 OUTPUT_FOLDER = MAIN_FOLDER / "output"

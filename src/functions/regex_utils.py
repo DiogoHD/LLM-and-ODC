@@ -1,5 +1,3 @@
-from itertools import zip_longest
-
 import regex
 
 
@@ -45,12 +43,12 @@ def make_pattern() -> regex.Pattern:
     """   
     
     # Uses a raw string so Python can allow escape characters
-    pattern = regex.compile(rf"""
+    pattern = regex.compile(r"""
     (Defect Type|Defect Qualifier)  # Find one word or another, capturing it so we can later check if it has captured a type or a qualifier
-    {{e<=1}}        # Fuzzy Matching - Allows at most 1 typo (only possible using the module regex (impossible with re))
+    {e<=1}        # Fuzzy Matching - Allows at most 1 typo (only possible using the module regex (impossible with re))
     \s*[:\-–—]\s*   # Allows various separators and it can have 0 or multiple spaces before or after the separator
     (?:\d+\)?\s*)?  # If a number appears before the word that we want [2) or 3] it ignores it
-    [*\s(<[\{{]*    # Allows the word to be between some kind of brackets or be in bold
+    [*\s(<[\{]*    # Allows the word to be between some kind of brackets or be in bold
     ([A-Za-z/]+)    # Captures the first word after the string (that only can contain letters and a /)
     """, regex.IGNORECASE | regex.VERBOSE)
     # regex.IGNORECASE makes the search be case-insensitive

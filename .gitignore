@@ -13,6 +13,7 @@ test/
 *.txt
 prompt.txt
 *.png
+*.zip
 
 # Virtual Environment
 .venv/
@@ -25,3 +26,8 @@ prompt.txt
 
 # Git commit cache
 .commit_cache/
+
+# Python packaging
+*.egg-info/
+build/
+dist/
